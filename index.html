@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="mg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Static copies of the album title for link previews (crawlers do not run JS): keep in sync with album.json -->
+  <title>Ho avy ny Tompo · STK Anosipatrana</title>
+  <meta name="description" content="Album vaovao an'ny STK Anosipatrana. Maimaim-poana, azo halaina manomboka ny 24 Desambra 2026.">
+  <meta property="og:type" content="music.album">
+  <meta property="og:title" content="Ho avy ny Tompo · STK Anosipatrana">
+  <meta property="og:description" content="Album vaovao, maimaim-poana. Hivoaka ny 24 Desambra 2026 amin'ny 6 ora hariva.">
+  <meta property="og:image" content="https://album.stkanosipatrana.com/assets/cover.jpg">
+  <meta property="og:url" content="https://album.stkanosipatrana.com/">
+  <meta name="theme-color" content="#070d24">
+  <link rel="icon" href="assets/cover-640.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <main class="page">
+    <header class="hero">
+      <div class="cover-wrap reveal">
+        <div class="halo" aria-hidden="true"></div>
+        <img class="cover" src="assets/cover-640.jpg" width="640" height="640" alt="Sarin'ny album">
+      </div>
+      <p class="artist reveal" id="artist">STK Anosipatrana</p>
+      <h1 class="title reveal" id="title">Ho avy ny Tompo</h1>
+      <p class="badge reveal">Maimaim-poana</p>
+    </header>
+
+    <section class="soon reveal" id="soon" aria-live="polite">
+      <p class="eyebrow">Ho avy tsy ho ela</p>
+      <div class="countdown" role="timer">
+        <div class="unit"><span class="value" data-unit="days">--</span><span class="label">Andro</span></div>
+        <div class="unit"><span class="value" data-unit="hours">--</span><span class="label">Ora</span></div>
+        <div class="unit"><span class="value" data-unit="minutes">--</span><span class="label">Minitra</span></div>
+        <div class="unit"><span class="value" data-unit="seconds">--</span><span class="label">Segondra</span></div>
+      </div>
+      <p class="date" id="release-date">24 Desambra 2026 · 6 ora hariva (ora Madagasikara)</p>
+    </section>
+
+    <section class="live" id="live" hidden>
+      <p class="eyebrow">Efa azo halaina!</p>
+      <a class="cta" id="zip-link" href="#">
+        <span class="cta-label">Halaivo ny hira rehetra</span>
+        <span class="cta-meta" id="zip-meta">ZIP</span>
+      </a>
+      <p class="hint">Na safidio tsirairay etsy ambany ireo hira.</p>
+    </section>
+
+    <section class="tracks reveal">
+      <h2>Ireo hira</h2>
+      <ol class="track-list" id="track-list"></ol>
+    </section>
+
+    <details class="help reveal">
+      <summary>Aiza no hahitana ny hira rehefa voaray?</summary>
+      <ul>
+        <li><strong>Android</strong> : ao amin'ny dossier « Téléchargements » na « Download ».</li>
+        <li><strong>iPhone</strong> : ao amin'ny app « Fichiers » (Fichiers › Téléchargements), fa tsy ao amin'ny « Musique ».</li>
+        <li><strong>ZIP</strong> : tsindrio ilay fichier mba hamoahana ireo hira.</li>
+      </ul>
+    </details>
+
+    <footer class="footer reveal">
+      <button class="share" id="share" type="button">Zarao amin'ny namana</button>
+      <p class="fallback" id="fallback" hidden>Raha misy olana : <a id="fallback-link" href="#" rel="noopener">rohy hafa</a></p>
+      <p class="copyright">© 2026 STK Anosipatrana</p>
+    </footer>
+  </main>
+</body>
+</html>

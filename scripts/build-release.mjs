@@ -1,7 +1,7 @@
 // Builds tagged MP3 copies and the full-album ZIP into dist/, ready to upload as release assets.
 // Usage: node scripts/build-release.mjs <source-mp3-dir>
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { trackFileName, zipFileName } from "../src/names.js";
@@ -79,4 +79,20 @@ tracks.forEach((track, index) => {
 const zipName = zipFileName(album.artist, album.title);
 run("zip", ["-0", "-q", zipName, ...fileNames], { cwd: releaseDir });
 console.log(`ZIP  ${zipName}`);
-console.log(`Release assets ready in ${releaseDir}`);
+
+// Manifest read by the web page: exact file names, sizes and durations of what was built.
+function durationOf(file) {
+  const result = spawnSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file], { encoding: "utf8" });
+  return Math.round(Number(result.stdout) * 10) / 10;
+}
+const manifest = {
+  zip: { file: zipName, bytes: statSync(join(releaseDir, zipName)).size },
+  tracks: fileNames.map((file) => ({
+    file,
+    bytes: statSync(join(releaseDir, file)).size,
+    seconds: durationOf(join(releaseDir, file)),
+  })),
+};
+writeFileSync(join(root, "release.json"), `${JSON.stringify(manifest, null, 2)}\n`);
+
+console.log(`Release assets ready in ${releaseDir} (manifest: release.json)`);
