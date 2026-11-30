@@ -1,0 +1,23 @@
+{
+  "title": "Ho avy ny Tompo",
+  "artist": "STK Anosipatrana",
+  "year": 2026,
+  "releaseAt": "2026-12-24T18:00:00+03:00",
+  "tracks": [
+    { "title": "Injany misy feo", "source": "INJANY MISY FEO.mp3" },
+    { "title": "Mibebaha re", "source": "MIBEBAHA RE.mp3" },
+    { "title": "Andriamanitra amintsika", "source": "ANDRIAMANITRA AMINTSIKA.mp3" },
+    { "title": "He teraka", "source": "HE TERAKA_2.mp3" },
+    { "title": "Ilay teraka ho Mpanjaka", "source": "ILAY TERAKA HO MPANJAKA_2.mp3" },
+    { "title": "Indreto ny madinikao", "source": "INDRETO NY MADINIKAO_2.mp3" },
+    { "title": "Jesôsy ô", "source": "JESOSY O.mp3" },
+    { "title": "Be ny fitiavanao", "source": "BE NY FITIAVANAO_2.mp3" },
+    { "title": "Jeso nisolo voina", "source": "JESO NISOLO VOINA_2.mp3" },
+    { "title": "Izay mino ahy", "source": "IZAY MINO AHY_2.mp3" },
+    { "title": "Mino aho", "source": "MINO AHO_2.mp3" },
+    { "title": "Fo madio", "source": "FO MADIO_2.mp3" },
+    { "title": "Faniriako", "source": "FANIRIAKO_2.mp3" },
+    { "title": "Omeo ahy", "source": "OMEO AHY.mp3" },
+    { "title": "Tano ny finoana", "source": "TANO NY FINOANA_2.mp3" }
+  ]
+}
