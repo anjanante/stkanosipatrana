@@ -35,27 +35,62 @@ Writes the release assets to `dist/release/`: one tagged MP3 per track (title, a
 
 ## Release
 
-1. Create the draft release with the built assets:
+`gh` commands below must run with the repository owner's account (`gh auth switch`, or a wrapper setting `GH_TOKEN`). `-R` is required because the git remote uses an SSH host alias that `gh` does not resolve.
+
+### Real release (`v1`)
+
+Create the draft once the content is final (track order and titles, album title, cover): tags and the ZIP name depend on it. Ideally before the last rehearsal, at the latest a few days before release day.
+
+```bash
+npm run build:release -- <source-mp3-dir>
+gh release create -R anjanante/stkanosipatrana v1 --draft --title "Ho avy ny Tompo" dist/release/*
+gh release download -R anjanante/stkanosipatrana v1 -D /tmp/check-v1   # check the uploaded files
+```
+
+If the content changes afterwards, delete and recreate the draft (replacing assets would leave an old ZIP behind when its name changes):
+
+```bash
+gh release delete -R anjanante/stkanosipatrana v1 --yes
+```
+
+A draft is never visible to the public.
+
+### Release day
+
+1. `.github/workflows/publish-release.yml` publishes `v1` on 2026-12-24 at 17:55 Madagascar time: scheduled run around 17:20 (GitHub often starts scheduled runs late), then waits. The page unlocks at 18:00 (`releaseAt`), so the files are online before anyone gets a link.
+2. Around 17:20 a run with event `schedule` appears in the Actions tab; its log shows `Waiting …s until …`.
    ```bash
-   gh release create -R anjanante/stkanosipatrana v1 --draft --title "Ho avy ny Tompo" dist/release/*
+   gh run list -R anjanante/stkanosipatrana --workflow publish-release.yml
+   gh run watch -R anjanante/stkanosipatrana
    ```
-   To replace assets later: `gh release upload -R anjanante/stkanosipatrana v1 dist/release/* --clobber`.
-2. `.github/workflows/publish-release.yml` publishes it on 2026-12-24 at 17:55 Madagascar time (scheduled run at 17:20, then waits). The page unlocks at 18:00 (`releaseAt`), so the files are online before anyone gets a link.
-3. Check at 17:55: if the release is still a draft, publish it by hand (`gh release edit -R anjanante/stkanosipatrana v1 --draft=false` or the GitHub UI).
+3. Fallback if no run has started by 17:45: Run workflow by hand (`tag = v1`, `publish_at = 2026-12-24T17:55:00+03:00`), or at 17:55 publish directly: `gh release edit -R anjanante/stkanosipatrana v1 --draft=false`.
+4. A failed run sends an email (and a notification in the GitHub mobile app).
 
 ### Rehearsal
 
-Full dress rehearsal with fake files (3-second tones carrying the real file names), never the real MP3s:
+Full dress rehearsal with fake files (3-second tones carrying the real file names), never the real MP3s. Repeatable at will: the workflow publishes the draft, so recreate it for each rehearsal.
 
 ```bash
+# Fake files (once; again only if release.json changes)
 npm run build:rehearsal
+
+# Fresh draft
 gh release create -R anjanante/stkanosipatrana rehearsal --draft --title "Rehearsal" dist/rehearsal/*
+
+# Schedule the publication at T (same as Actions → Publish release → Run workflow).
+# Empty or past publish_at publishes immediately.
+gh workflow run publish-release.yml -R anjanante/stkanosipatrana \
+  -f tag=rehearsal -f publish_at=2026-12-01T19:15:00+03:00
 ```
 
-1. Actions → Publish release → Run workflow: `tag = rehearsal`, `publish_at` = T (e.g. 10 minutes ahead).
-2. On phones, open the page with `?tag=rehearsal&release_at=<T + 5 min>`: countdown, then unlock and downloads.
-3. Check the run log (it waits, then publishes) and the download counts.
-4. Clean up: `gh release delete -R anjanante/stkanosipatrana rehearsal --cleanup-tag --yes`.
+1. On phones and computers, open the page with `?tag=rehearsal&release_at=<T + 5 min>`, e.g. `https://anjanante.github.io/stkanosipatrana/?tag=rehearsal&release_at=2026-12-01T19:20:00%2B03:00`: countdown, then unlock and downloads.
+2. Check the run log (it waits, then publishes) and the download counts.
+3. Clean up the GitHub release, its tag and fake files (the local `dist/rehearsal/` stays, reusable):
+   ```bash
+   gh release delete -R anjanante/stkanosipatrana rehearsal --cleanup-tag --yes
+   ```
+
+Once GoatCounter is configured, rehearsal clicks are counted with the real ones: only trust figures from release day on.
 
 ## Download counts
 
