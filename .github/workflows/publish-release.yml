@@ -1,0 +1,60 @@
+name: Publish release
+
+# Turns the draft release into a public one at a precise time.
+# The schedule starts early (GitHub may delay scheduled runs); the job then waits until PUBLISH_AT.
+on:
+  schedule:
+    - cron: "20 14 24 12 *" # 14:20 UTC = 17:20 Madagascar, Dec 24
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish
+        default: v1
+        required: true
+      publish_at:
+        description: "Publish time, ISO 8601 (e.g. 2026-12-15T18:00:00+03:00). Empty = now"
+        default: ""
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-release
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RELEASE_TAG: ${{ inputs.tag || 'v1' }}
+      PUBLISH_AT: ${{ github.event_name == 'schedule' && '2026-12-24T17:55:00+03:00' || inputs.publish_at }}
+    steps:
+      - name: Wait and publish
+        run: |
+          set -euo pipefail
+
+          # Cron has no year field: only act on the 2026 release.
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$(date -u +%Y)" != "2026" ]; then
+            echo "Scheduled run outside 2026: nothing to do."
+            exit 0
+          fi
+
+          is_draft=$(gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft)
+          if [ "$is_draft" != "true" ]; then
+            echo "Release $RELEASE_TAG is already published: nothing to do."
+            exit 0
+          fi
+
+          if [ -n "$PUBLISH_AT" ]; then
+            wait_seconds=$(( $(date -u -d "$PUBLISH_AT" +%s) - $(date -u +%s) ))
+            if [ "$wait_seconds" -gt 0 ]; then
+              echo "Waiting ${wait_seconds}s until $PUBLISH_AT"
+              sleep "$wait_seconds"
+            fi
+          fi
+
+          gh release edit "$RELEASE_TAG" --draft=false
+          gh release view "$RELEASE_TAG" --json tagName,isDraft,publishedAt,url

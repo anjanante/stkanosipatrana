@@ -38,7 +38,7 @@ QR code ──► album.stkanosipatrana.com (GitHub Pages)
 
 - Téléchargements : compteur natif GitHub par fichier de release.
   `gh api repos/anjanante/stk-album-2026/releases --jq '.[].assets[] | "\(.download_count)\t\(.name)"'`
-- Scans / visites : **GoatCounter** (gratuit non commercial, sans cookies → sans bandeau) ; `?src=affiche` dans l'URL du QR pour distinguer scans d'affiche et partages.
+- Scans / visites : **GoatCounter** (gratuit non commercial, sans cookies → sans bandeau) ; `?ref=affiche` dans l'URL du QR (paramètre reconnu par GoatCounter comme source) pour distinguer scans d'affiche et partages.
 - Chiffres = ordres de grandeur (robots inclus).
 
 ## Nom de domaine
@@ -49,8 +49,10 @@ QR code ──► album.stkanosipatrana.com (GitHub Pages)
 
 ## Jour J
 
-- Heure : `2026-12-24T18:00:00+03:00` (15:00 UTC).
-- Action GitHub programmée : publie la release + bascule la page en mode téléchargement. Les tâches programmées GitHub peuvent avoir du retard → **une personne vérifie à 18:00** et publie à la main si besoin.
+- Heure de sortie : `2026-12-24T18:00:00+03:00` (15:00 UTC) — la page se déverrouille seule à cette heure (horloge du téléphone).
+- La release (fichiers déjà envoyés en brouillon) est publiée **à 17:55** pour qu'aucun lien ne soit mort à 18:00 : action GitHub lancée à 17:20 (marge pour ses retards fréquents), qui attend 17:55 puis publie. Accès anticipé de 5 min possible pour qui devinerait les liens : accepté.
+- **Une personne vérifie entre 17:55 et 18:00** et publie à la main si l'action n'est pas passée.
+- Dépôt public obligatoire (Pages gratuit + fichiers de release téléchargeables sans compte) ; aucune donnée sensible dedans. Archivable après la sortie sans casser les liens.
 - **Répétition complète** vers le 15/12 avec une fausse date et un faux fichier.
 
 ## Fichiers / UX
