@@ -42,7 +42,10 @@ jobs:
             exit 0
           fi
 
-          is_draft=$(gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft)
+          if ! is_draft=$(gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft); then
+            echo "::error::Release '$RELEASE_TAG' not found in $GH_REPO. Create the draft first: gh release create $RELEASE_TAG --draft ..."
+            exit 1
+          fi
           if [ "$is_draft" != "true" ]; then
             echo "Release $RELEASE_TAG is already published: nothing to do."
             exit 0

@@ -4,7 +4,7 @@ import { resolveRelease } from "../src/overrides.js";
 
 const album = {
   releaseAt: "2026-12-24T18:00:00+03:00",
-  downloadBaseUrl: "https://github.com/anjanante/stk-album-2026/releases/download/v1",
+  downloadBaseUrl: "https://github.com/anjanante/stkanosipatrana/releases/download/v1",
 };
 
 test("defaults come from album.json", () => {
@@ -31,7 +31,7 @@ test("an invalid release_at is ignored", () => {
 test("tag swaps the release in the download URL", () => {
   assert.equal(
     resolveRelease("?tag=rehearsal", album).downloadBaseUrl,
-    "https://github.com/anjanante/stk-album-2026/releases/download/rehearsal",
+    "https://github.com/anjanante/stkanosipatrana/releases/download/rehearsal",
   );
 });
 

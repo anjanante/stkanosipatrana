@@ -1,4 +1,4 @@
-# stk-album-2026
+# stkanosipatrana
 
 Static landing page targeted by the album poster QR code: countdown until the release date, then free MP3 downloads (per track or full ZIP).
 
@@ -15,7 +15,7 @@ Static landing page targeted by the album poster QR code: countdown until the re
 ## Local preview
 
 ```bash
-python3 -m http.server 8000
+npm start
 ```
 
 Open `http://localhost:8000`. URL parameters (preview and rehearsal only, harmless in production):
@@ -37,11 +37,11 @@ Writes the release assets to `dist/release/`: one tagged MP3 per track (title, a
 
 1. Create the draft release with the built assets:
    ```bash
-   gh release create v1 --draft --title "Ho avy ny Tompo" dist/release/*
+   gh release create -R anjanante/stkanosipatrana v1 --draft --title "Ho avy ny Tompo" dist/release/*
    ```
-   To replace assets later: `gh release upload v1 dist/release/* --clobber`.
+   To replace assets later: `gh release upload -R anjanante/stkanosipatrana v1 dist/release/* --clobber`.
 2. `.github/workflows/publish-release.yml` publishes it on 2026-12-24 at 17:55 Madagascar time (scheduled run at 17:20, then waits). The page unlocks at 18:00 (`releaseAt`), so the files are online before anyone gets a link.
-3. Check at 17:55: if the release is still a draft, publish it by hand (`gh release edit v1 --draft=false` or the GitHub UI).
+3. Check at 17:55: if the release is still a draft, publish it by hand (`gh release edit -R anjanante/stkanosipatrana v1 --draft=false` or the GitHub UI).
 
 ### Rehearsal
 
@@ -49,18 +49,18 @@ Full dress rehearsal with fake files (3-second tones carrying the real file name
 
 ```bash
 npm run build:rehearsal
-gh release create rehearsal --draft --title "Rehearsal" dist/rehearsal/*
+gh release create -R anjanante/stkanosipatrana rehearsal --draft --title "Rehearsal" dist/rehearsal/*
 ```
 
 1. Actions → Publish release → Run workflow: `tag = rehearsal`, `publish_at` = T (e.g. 10 minutes ahead).
 2. On phones, open the page with `?tag=rehearsal&release_at=<T + 5 min>`: countdown, then unlock and downloads.
 3. Check the run log (it waits, then publishes) and the download counts.
-4. Clean up: `gh release delete rehearsal --cleanup-tag --yes`.
+4. Clean up: `gh release delete -R anjanante/stkanosipatrana rehearsal --cleanup-tag --yes`.
 
 ## Download counts
 
 ```bash
-gh api repos/anjanante/stk-album-2026/releases --jq '.[].assets[] | "\(.download_count)\t\(.name)"'
+gh api repos/anjanante/stkanosipatrana/releases --jq '.[].assets[] | "\(.download_count)\t\(.name)"'
 ```
 
 ## Tests

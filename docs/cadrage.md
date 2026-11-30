@@ -14,7 +14,7 @@ Page statique (GitHub Pages, `album.stkanosipatrana.com`) ciblée par le QR code
 - Public : **plusieurs milliers** de personnes.
 - **Gratuit**, et **compter les téléchargements**.
 - Nom de l'album provisoire : **« Ho avy ny Tompo »** (le vrai nom viendra plus tard → le nom ne doit apparaître qu'à un seul endroit de configuration).
-- Dépôt dédié : `anjanante/stk-album-2026` (compte GitHub perso).
+- Dépôt dédié : `anjanante/stkanosipatrana` (compte GitHub perso).
 
 ## Architecture
 
@@ -37,7 +37,7 @@ QR code ──► album.stkanosipatrana.com (GitHub Pages)
 ## Comptage
 
 - Téléchargements : compteur natif GitHub par fichier de release.
-  `gh api repos/anjanante/stk-album-2026/releases --jq '.[].assets[] | "\(.download_count)\t\(.name)"'`
+  `gh api repos/anjanante/stkanosipatrana/releases --jq '.[].assets[] | "\(.download_count)\t\(.name)"'`
 - Scans / visites : **GoatCounter** (gratuit non commercial, sans cookies → sans bandeau) ; `?ref=affiche` dans l'URL du QR (paramètre reconnu par GoatCounter comme source) pour distinguer scans d'affiche et partages.
 - Chiffres = ordres de grandeur (robots inclus).
 
