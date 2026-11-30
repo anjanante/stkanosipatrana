@@ -3,6 +3,7 @@
   "artist": "STK Anosipatrana",
   "year": 2026,
   "releaseAt": "2026-12-24T18:00:00+03:00",
+  "cover": "assets/cover.jpg",
   "tracks": [
     { "title": "Injany misy feo", "source": "INJANY MISY FEO.mp3" },
     { "title": "Mibebaha re", "source": "MIBEBAHA RE.mp3" },
